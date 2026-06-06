@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rankings — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/ranking.css" />
+</head>
+<body data-page="ranking">
+  <div id="navbar-mount"></div>
+
+  <div class="ranking-hero">
+    <h1>🏆 Album Rankings</h1>
+    <p>Community-voted rankings, updated weekly.</p>
+  </div>
+
+  <div class="ranking-layout">
+    <div class="ranking-filters" role="group" aria-label="Ranking filters">
+      <button class="filter-btn active" data-period="week">This Week</button>
+      <button class="filter-btn" data-period="month">This Month</button>
+      <button class="filter-btn" data-period="alltime">All Time</button>
+      <button class="filter-btn" data-period="genre">By Genre</button>
+    </div>
+
+    <!-- Top 3 Podium -->
+    <div class="podium" id="rankingPodium" aria-label="Top 3 albums"></div>
+
+    <!-- Full list (4+) -->
+    <div class="ranking-list" id="rankingList" aria-label="Full rankings"></div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/ranking.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genres — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/genres.css" />
+</head>
+<body data-page="genres">
+  <div id="navbar-mount"></div>
+
+  <div class="genres-hero">
+    <h1>🎸 Browse by Genre</h1>
+    <p>Pick a genre and explore the best albums in it.</p>
+  </div>
+
+  <!-- Genre grid (shown by default) -->
+  <div class="genres-grid" id="genreGrid"></div>
+
+  <!-- Genre detail (shown when a genre is selected) -->
+  <div class="genre-detail hidden" id="genreDetail">
+    <div class="genre-detail-header">
+      <div class="genre-detail-icon" id="detailIcon"></div>
+      <div>
+        <button class="btn btn-ghost btn-sm" id="backToGenres" style="margin-bottom:6px;">← Back to Genres</button>
+        <div class="genre-detail-name" id="detailName"></div>
+        <div class="genre-detail-desc" id="detailDesc"></div>
+      </div>
+    </div>
+    <div class="albums-grid" id="genreAlbumGrid"></div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script>
+  const GENRES = [
+    { id:'rock',       icon:'🎸', name:'Rock',       desc:'From classic to alternative.',            count:312 },
+    { id:'hiphop',     icon:'🎤', name:'Hip-Hop',    desc:'Beats, bars, and culture.',               count:248 },
+    { id:'jazz',       icon:'🎷', name:'Jazz',       desc:'Improvisation and soul.',                 count:189 },
+    { id:'electronic', icon:'🎛️', name:'Electronic', desc:'Synths, beats, and the future.',          count:221 },
+    { id:'pop',        icon:'🎵', name:'Pop',        desc:'Catchy hooks and big production.',         count:405 },
+    { id:'metal',      icon:'🤘', name:'Metal',      desc:'Heavy riffs, complex arrangements.',       count:174 },
+    { id:'rnb',        icon:'🎶', name:'R&B / Soul', desc:'Groove, feeling, and expression.',         count:196 },
+    { id:'classical',  icon:'🎻', name:'Classical',  desc:'Timeless orchestral masterpieces.',        count:143 },
+    { id:'folk',       icon:'🪕', name:'Folk',       desc:'Stories and acoustic traditions.',         count:118 },
+    { id:'reggae',     icon:'🌿', name:'Reggae',     desc:'Rhythm, bass, and message.',               count:87  },
+    { id:'punk',       icon:'⚡', name:'Punk',       desc:'Fast, loud, and uncompromising.',          count:95  },
+    { id:'country',    icon:'🤠', name:'Country',    desc:'Storytelling and twang.',                  count:131 },
+  ];
+
+  const MOCK_ALBUMS = {
+    rock:       [{t:'OK Computer',a:'Radiohead',y:1997},{t:'The Dark Side of the Moon',a:'Pink Floyd',y:1973},{t:'Nevermind',a:'Nirvana',y:1991},{t:'Abbey Road',a:'The Beatles',y:1969}],
+    hiphop:     [{t:'To Pimp a Butterfly',a:'Kendrick Lamar',y:2015},{t:'Illmatic',a:'Nas',y:1994},{t:'The Blueprint',a:'Jay-Z',y:2001},{t:'Madvillainy',a:'Madvillain',y:2004}],
+    jazz:       [{t:'Kind of Blue',a:'Miles Davis',y:1959},{t:'A Love Supreme',a:'John Coltrane',y:1965},{t:'Time Out',a:'Dave Brubeck Quartet',y:1959}],
+    electronic: [{t:'Selected Ambient Works',a:'Aphex Twin',y:1992},{t:'Homework',a:'Daft Punk',y:1997},{t:'Music Has the Right to Children',a:'Boards of Canada',y:1998}],
+    pop:        [{t:'Thriller',a:'Michael Jackson',y:1982},{t:'Purple Rain',a:'Prince',y:1984},{t:'Rumours',a:'Fleetwood Mac',y:1977}],
+    metal:      [{t:'Master of Puppets',a:'Metallica',y:1986},{t:'Black Sabbath',a:'Black Sabbath',y:1970},{t:'Paranoid',a:'Black Sabbath',y:1970}],
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const genreGrid   = document.getElementById('genreGrid');
+    const genreDetail = document.getElementById('genreDetail');
+
+    // Render genre grid
+    genreGrid.innerHTML = GENRES.map(g => `
+      <a class="genre-card" href="#" data-id="${g.id}" aria-label="${g.name} genre">
+        <div class="genre-icon">${g.icon}</div>
+        <div class="genre-name">${g.name}</div>
+        <div class="genre-count">${g.count} albums</div>
+      </a>`).join('');
+
+    genreGrid.querySelectorAll('.genre-card').forEach(card => {
+      card.addEventListener('click', (e) => { e.preventDefault(); openGenre(card.dataset.id); });
+    });
+
+    function openGenre(id) {
+      const genre = GENRES.find(g => g.id === id);
+      if (!genre) return;
+      document.getElementById('detailIcon').textContent = genre.icon;
+      document.getElementById('detailName').textContent = genre.name;
+      document.getElementById('detailDesc').textContent = genre.desc;
+      const albums = MOCK_ALBUMS[id] || [];
+      document.getElementById('genreAlbumGrid').innerHTML = albums.length
+        ? albums.map(a => `
+            <a class="album-card" href="exp.html?q=${encodeURIComponent(a.t)}">
+              <div class="album-card-cover">${genre.icon}</div>
+              <div class="album-card-info">
+                <div class="album-card-title">${a.t}</div>
+                <div class="album-card-artist">${a.a}</div>
+                <div class="album-card-year">${a.y}</div>
+                <div class="album-card-rating">⭐⭐⭐⭐⭐</div>
+              </div>
+            </a>`).join('')
+        : '<p class="text-muted" style="padding:20px;">No albums yet for this genre.</p>';
+      genreGrid.classList.add('hidden');
+      genreDetail.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('backToGenres')?.addEventListener('click', () => {
+      genreDetail.classList.add('hidden');
+      genreGrid.classList.remove('hidden');
+    });
+
+    // Support URL hash navigation
+    const hash = window.location.hash.replace('#','');
+    if (hash) openGenre(hash);
+  });
+  </script>
+</body>
+</html>

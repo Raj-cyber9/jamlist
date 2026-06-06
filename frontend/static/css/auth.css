@@ -1,0 +1,134 @@
+/* ============================================================
+   GetYourSauce — auth.css
+   Login & Signup pages
+   ============================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: var(--win-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-logo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--title-bg);
+}
+.auth-logo span { color: var(--accent); }
+
+.auth-tagline {
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.auth-card h2 {
+  font-size: 26px;
+  color: var(--title-bg);
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.auth-card .form-group { margin-bottom: 16px; }
+
+.auth-card .form-control {
+  background: var(--bg);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 22px;
+  background: var(--title-bg);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-main);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+.auth-submit:hover    { background: #3d4f70; }
+.auth-submit:active   { transform: scale(0.98); }
+.auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  opacity: 0.5;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+.auth-switch a { color: var(--title-bg); text-decoration: underline; }
+.auth-switch a:hover { color: var(--accent); }
+
+.auth-error {
+  background: rgba(231,76,60,0.1);
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 18px;
+  color: var(--error);
+  margin-bottom: 16px;
+  display: none;
+}
+.auth-error.show { display: block; }
+
+.password-toggle {
+  position: relative;
+}
+.password-toggle input { padding-right: 44px; }
+.password-toggle button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 28px 20px 24px; }
+}

@@ -1,0 +1,48 @@
+<nav id="gys-navbar" aria-label="Main navigation">
+  <a href="/pages/home.html" class="nav-logo">GetYour<span>Sauce</span></a>
+
+  <ul class="nav-links" id="navLinks" role="menubar">
+    <li><a href="/pages/social.html"       data-page="social">Social</a></li>
+    <li><a href="/pages/newrelease.html"    data-page="newrelease">New Releases</a></li>
+    <li><a href="/pages/genrepage.html"     data-page="genres">Genres</a></li>
+    <li><a href="/pages/listranking.html"   data-page="ranking">Ranking</a></li>
+    <li><a href="/pages/home.html#mylist"   data-page="mylist">My List</a></li>
+  </ul>
+
+  <div class="nav-search">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="search" id="globalSearch" placeholder="Search albums, artists…"
+           aria-label="Search" autocomplete="off" />
+  </div>
+
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+
+    <!-- Shown when logged OUT -->
+    <div class="nav-auth" id="navAuth">
+      <a href="/pages/login.html">Log in</a>
+      <a href="/pages/signup.html" class="btn-signup">Sign up</a>
+    </div>
+
+    <!-- Shown when logged IN -->
+    <div class="account-container hidden" id="navAccount">
+      <button class="account-btn" id="accountBtn"
+              aria-haspopup="true" aria-expanded="false"
+              aria-controls="accountDropdown" title="Account menu">
+        <img src="/static/images/profile-icon.png" alt="Profile" id="navAvatar" />
+      </button>
+      <div class="dropdown-menu" id="accountDropdown" role="menu">
+        <a role="menuitem" href="/pages/viewprofile.html">👤 View Profile</a>
+        <a role="menuitem" href="/pages/accountsetting.html">⚙️ Account Settings</a>
+        <a role="menuitem" href="/pages/generalsettings.html">🛠 General Settings</a>
+        <div class="divider"></div>
+        <a role="menuitem" href="#" id="navAdminLink" class="hidden">🔒 Admin Panel</a>
+        <button role="menuitem" id="logoutBtn" class="danger">🚪 Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>

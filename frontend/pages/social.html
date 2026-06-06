@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Feed — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/social.css" />
+</head>
+<body data-page="social">
+  <div id="navbar-mount"></div>
+
+  <div class="social-layout">
+
+    <!-- ── Left Sidebar ── -->
+    <aside class="social-sidebar" aria-label="Trending and navigation">
+      <div class="sidebar-panel">
+        <div class="panel-title">🔥 Trending Tags</div>
+        <div class="panel-body" id="trendingTags">
+          <span class="trending-tag">#indierock</span>
+          <span class="trending-tag">#hiphop</span>
+          <span class="trending-tag">#albumoftheweek</span>
+          <span class="trending-tag">#newrelease</span>
+          <span class="trending-tag">#jazz</span>
+          <span class="trending-tag">#electronic</span>
+          <span class="trending-tag">#metalhead</span>
+          <span class="trending-tag">#rnb</span>
+        </div>
+      </div>
+      <div class="sidebar-panel">
+        <div class="panel-title">🎵 Quick Links</div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:6px;">
+          <a href="newrelease.html" class="btn btn-outline btn-sm">New Releases</a>
+          <a href="listranking.html" class="btn btn-outline btn-sm">Rankings</a>
+          <a href="genrepage.html" class="btn btn-outline btn-sm">Browse Genres</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Feed ── -->
+    <main class="feed-area" aria-label="Social feed">
+
+      <!-- Compose -->
+      <div class="compose-box" id="composeBox">
+        <textarea id="composeText" placeholder="What are you listening to? Share a thought, review, or discovery…" maxlength="280" aria-label="Write a post"></textarea>
+        <div class="compose-actions">
+          <span class="compose-char" id="composeChar">280 left</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" id="attachAlbumBtn" title="Tag an album">💿 Tag Album</button>
+            <button class="btn btn-primary btn-sm" id="postBtn">Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="feed-filters" role="group" aria-label="Feed filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="following">Following</button>
+        <button class="filter-btn" data-filter="reviews">Reviews</button>
+        <button class="filter-btn" data-filter="lists">Lists</button>
+      </div>
+
+      <!-- Feed container -->
+      <div id="feedContainer" aria-live="polite" aria-label="Posts"></div>
+      <div id="feedStatus" class="text-center text-muted" style="font-size:19px;padding:16px;"></div>
+      <button class="load-more-btn hidden" id="loadMoreBtn">Load More Posts</button>
+    </main>
+
+    <!-- ── Right Sidebar ── -->
+    <aside class="social-sidebar" aria-label="Who to follow">
+      <div class="sidebar-panel">
+        <div class="panel-title">👥 Who to Follow</div>
+        <div class="panel-body" id="whoToFollow">
+          <div class="page-loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/social.js"></script>
+</body>
+</html>

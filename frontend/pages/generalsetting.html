@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>General Settings — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/settings.css" />
+</head>
+<body data-page="settings">
+  <div id="navbar-mount"></div>
+
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Settings navigation">
+      <div class="settings-nav-title">⚙️ Settings</div>
+      <a class="settings-nav-link" href="accountsetting.html">👤 Account</a>
+      <a class="settings-nav-link active" href="generalsettings.html">🛠 General</a>
+    </nav>
+
+    <div class="settings-panel">
+      <div class="settings-panel-title">🛠 General Settings</div>
+
+      <!-- Appearance -->
+      <div class="settings-section">
+        <h3>Appearance</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Dark Mode</div>
+            <div class="settings-desc">Switch to dark theme</div>
+          </div>
+          <label class="toggle-switch" aria-label="Dark mode">
+            <input type="checkbox" id="darkModeToggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Font Size</div>
+            <div class="settings-desc">Adjust text size</div>
+          </div>
+          <select class="form-control" id="fontSizeSelect" style="width:auto;">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="settings-section">
+        <h3>Privacy</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Public Profile</div>
+            <div class="settings-desc">Anyone can view your profile</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="publicProfile" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Show My List Publicly</div>
+            <div class="settings-desc">Other users can see your album list</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="publicList" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Show Reviews Publicly</div>
+            <div class="settings-desc">Others can read your reviews</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="publicReviews" checked /><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="settings-section">
+        <h3>Notifications</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">New Follower</div>
+            <div class="settings-desc">When someone follows you</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="notifFollow" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Comments on Reviews</div>
+            <div class="settings-desc">When someone comments on your review</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="notifComment" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">New Releases</div>
+            <div class="settings-desc">Weekly new releases digest email</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="notifReleases" /><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Data -->
+      <div class="settings-section">
+        <h3>Data</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Export My Data</div>
+            <div class="settings-desc">Download all your reviews, lists, and profile data</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="exportDataBtn">📥 Export</button>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn-primary" id="saveGeneralBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/settings.js"></script>
+</body>
+</html>

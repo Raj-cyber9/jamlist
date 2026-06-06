@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Releases — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/genres.css" />
+</head>
+<body data-page="newrelease">
+  <div id="navbar-mount"></div>
+
+  <div class="genres-hero">
+    <h1>🆕 New Releases</h1>
+    <p>The freshest albums and EPs, tracked weekly.</p>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+    <div class="ranking-filters" style="display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;">
+      <button class="filter-btn active" data-period="week">This Week</button>
+      <button class="filter-btn" data-period="month">This Month</button>
+      <button class="filter-btn" data-period="year">This Year</button>
+    </div>
+    <div class="albums-grid" id="newReleaseGrid"></div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script>
+  const NEW_RELEASES = [
+    { t:'Brat',              a:'Charli XCX',      y:2024, icon:'🎵', genre:'Pop' },
+    { t:'Short n\' Sweet',   a:'Sabrina Carpenter',y:2024, icon:'🎵', genre:'Pop' },
+    { t:'Manning Fireworks', a:'MJ Lenderman',     y:2024, icon:'🎸', genre:'Rock' },
+    { t:'Chromakopia',       a:'Tyler, the Creator',y:2024,icon:'🎤', genre:'Hip-Hop' },
+    { t:'GNX',               a:'Kendrick Lamar',   y:2024, icon:'🎤', genre:'Hip-Hop' },
+    { t:'Bright Future',     a:'Adrianne Lenker',  y:2024, icon:'🪕', genre:'Folk' },
+    { t:'Imaginal Disk',     a:'Magdalena Bay',    y:2024, icon:'🎛️', genre:'Electronic' },
+    { t:'The Great Impersonator', a:'Halsey',      y:2024, icon:'🎵', genre:'Pop' },
+    { t:'Wall of Eyes',      a:'The Smile',        y:2024, icon:'🎸', genre:'Rock' },
+    { t:'Lives of the Saints',a:'Vampire Weekend', y:2024, icon:'🎸', genre:'Rock' },
+    { t:'Bright Future',     a:'Adrianne Lenker',  y:2024, icon:'🪕', genre:'Folk' },
+    { t:'Night Shift',       a:'Lucy Dacus',       y:2024, icon:'🎸', genre:'Rock' },
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('newReleaseGrid');
+    grid.innerHTML = NEW_RELEASES.map(a => `
+      <a class="album-card" href="exp.html?q=${encodeURIComponent(a.t)}">
+        <div class="album-card-cover">${a.icon}</div>
+        <div class="album-card-info">
+          <div class="album-card-title">${a.t}</div>
+          <div class="album-card-artist">${a.a}</div>
+          <div class="album-card-year">${a.y} · <span class="badge">${a.genre}</span></div>
+          <div class="album-card-rating">⭐⭐⭐⭐</div>
+        </div>
+      </a>`).join('');
+
+    document.querySelectorAll('.filter-btn[data-period]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-period]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+  </script>
+</body>
+</html>

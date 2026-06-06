@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account Settings — GetYourSauce</title>
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/settings.css" />
+</head>
+<body data-page="settings">
+  <div id="navbar-mount"></div>
+
+  <div class="settings-layout">
+    <!-- Sidebar nav -->
+    <nav class="settings-nav" aria-label="Settings navigation">
+      <div class="settings-nav-title">⚙️ Settings</div>
+      <a class="settings-nav-link active" href="accountsetting.html">👤 Account</a>
+      <a class="settings-nav-link" href="generalsettings.html">🛠 General</a>
+    </nav>
+
+    <!-- Main panel -->
+    <div>
+      <div class="settings-panel">
+        <div class="settings-panel-title">👤 Account Settings</div>
+
+        <!-- Avatar -->
+        <div class="settings-section">
+          <h3>Profile Photo</h3>
+          <div class="avatar-upload-area">
+            <div class="current-avatar" id="settingsAvatar">🎵</div>
+            <div>
+              <button class="btn btn-outline btn-sm" id="uploadAvatarBtn">📷 Upload Photo</button>
+              <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
+              <p class="text-muted mt-1" style="font-size:16px;">JPG, PNG or GIF. Max 2MB.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile info -->
+        <div class="settings-section">
+          <h3>Profile Info</h3>
+          <div class="form-group">
+            <label for="settingsUsername">Username</label>
+            <input class="form-control" type="text" id="settingsUsername" placeholder="Your username" />
+          </div>
+          <div class="form-group">
+            <label for="settingsDisplayName">Display Name</label>
+            <input class="form-control" type="text" id="settingsDisplayName" placeholder="Your display name" />
+          </div>
+          <div class="form-group">
+            <label for="settingsBio">Bio</label>
+            <textarea class="form-control" id="settingsBio" rows="3" placeholder="Tell people about yourself…" maxlength="160" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="settingsLocation">Location</label>
+            <input class="form-control" type="text" id="settingsLocation" placeholder="City, Country" />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="settings-section">
+          <h3>Email</h3>
+          <div class="form-group">
+            <label for="settingsEmail">Email Address</label>
+            <input class="form-control" type="email" id="settingsEmail" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="settings-section">
+          <h3>Change Password</h3>
+          <div class="form-group">
+            <label for="currentPw">Current Password</label>
+            <input class="form-control" type="password" id="currentPw" placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="newPw">New Password</label>
+            <input class="form-control" type="password" id="newPw" placeholder="Min. 8 characters" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPw">Confirm New Password</label>
+            <input class="form-control" type="password" id="confirmPw" placeholder="Repeat new password" />
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn btn-outline" id="cancelSettingsBtn">Cancel</button>
+          <button class="btn btn-primary" id="saveAccountBtn">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Danger zone -->
+      <div class="danger-zone mt-3">
+        <h3>⚠️ Danger Zone</h3>
+        <p>Once you delete your account, all your data, reviews, and posts will be permanently removed. This cannot be undone.</p>
+        <button class="btn btn-accent" id="deleteAccountBtn">Delete My Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm delete modal -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" aria-hidden="true">
+    <div class="modal-box" style="max-width:420px;">
+      <button class="modal-close" aria-label="Close">×</button>
+      <h2 id="deleteModalTitle" style="font-size:24px;color:var(--error);margin-bottom:12px;">⚠️ Delete Account</h2>
+      <p style="font-size:19px;margin-bottom:16px;">Are you sure? Type your username to confirm:</p>
+      <input class="form-control" type="text" id="deleteConfirmInput" placeholder="Enter your username" />
+      <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="GYS.closeModal('deleteModal')">Cancel</button>
+        <button class="btn btn-accent" id="confirmDeleteBtn">Delete Forever</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="GetYourSauce — Your independent music hub for discovering albums, artists, and rankings." />
+  <title>GetYourSauce — Home</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../static/css/home.css" />
+</head>
+<body data-page="home">
+
+  <!-- ── Navbar (injected by main.js) ── -->
+  <div id="navbar-mount"></div>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">GetYour<span>Sauce</span></h1>
+      <p class="subtitle">Your ultimate music hub for discovering what's fresh.</p>
+      <div class="hero-search" role="search">
+        <input id="heroSearch" type="search"
+               placeholder="Search albums, artists, songs…"
+               aria-label="Search music" autocomplete="off" />
+        <button id="heroSearchBtn" aria-label="Search">Search</button>
+      </div>
+      <p class="hero-disclaimer">
+        GetYourSauce is an independent music library run by a single developer.
+        <a href="#">Learn more</a>
+      </p>
+    </section>
+
+    <!-- ── Top Album Banner ── -->
+    <div class="top-banner" role="complementary">
+      🏆 <a href="../pages/listranking.html">Top album of the week</a> — updated every Monday
+    </div>
+
+    <!-- ── Slideshow ── -->
+    <section class="slideshow-wrap" aria-label="Featured albums slideshow">
+      <div class="slide active">
+        <a href="#album1">
+          <img loading="lazy" src="../static/images/slide1.jpg" alt="Featured Album 1" />
+          <div class="slide-caption">Album of the Month</div>
+        </a>
+      </div>
+      <div class="slide">
+        <a href="#album2">
+          <img loading="lazy" src="../static/images/slide2.jpg" alt="Featured Album 2" />
+          <div class="slide-caption">New Release Spotlight</div>
+        </a>
+      </div>
+      <div class="slide">
+        <a href="#album3">
+          <img loading="lazy" src="../static/images/slide3.jpg" alt="Featured Album 3" />
+          <div class="slide-caption">Trending This Week</div>
+        </a>
+      </div>
+
+      <!-- Dots -->
+      <div class="slide-dots" aria-hidden="true">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Controls -->
+      <div class="slideshow-controls" aria-hidden="true">
+        <button id="prevSlide" title="Previous">◀</button>
+        <button id="nextSlide" title="Next">▶</button>
+      </div>
+    </section>
+
+    <!-- ── Stats Bar ── -->
+    <div class="stats-bar" aria-label="Site statistics">
+      <div class="stat-item">
+        <div class="stat-num" id="statAlbums">—</div>
+        <div class="stat-label">Albums</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statArtists">—</div>
+        <div class="stat-label">Artists</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statUsers">—</div>
+        <div class="stat-label">Members</div>
+      </div>
+    </div>
+
+    <!-- ── News Section ── -->
+    <section class="news-section" aria-labelledby="news-heading">
+      <h2 id="news-heading">Latest Music News</h2>
+      <p id="news-status" aria-live="polite" class="text-center text-muted"></p>
+      <div class="news-grid" id="news-container" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer (injected by main.js) ── -->
+  <div id="footer-mount"></div>
+
+  <!-- ── News Modal ── -->
+  <div class="modal-overlay" id="news-modal"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close">×</button>
+      <img id="modal-img" src="" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:16px;" />
+      <h2 id="modal-title" style="font-size:26px;color:var(--title-bg);margin-bottom:10px;"></h2>
+      <div id="modal-body" style="font-size:19px;line-height:1.6;margin-bottom:18px;"></div>
+      <a id="modal-link" class="read-full-btn" href="#" target="_blank" rel="noopener noreferrer">Read Full Article →</a>
+    </div>
+  </div>
+
+  <!-- ── Scripts ── -->
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/home.js"></script>
+</body>
+</html>
